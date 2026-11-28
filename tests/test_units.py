@@ -227,7 +227,7 @@ def test_unusable_models_are_dropped_and_quota_rotates(tmp_path):
     assert seen == ["a", "b", "c"] and llm.disabled == {"a"}
     seen.clear()
     assert llm.complete("s", "p2", stage="x") == "ok"
-    assert seen == ["b", "c"]          # the dropped model is not tried again
+    assert seen == ["c"]               # the model that answered last goes first; "a" stays dropped
 
 
 def test_classify_error():
@@ -258,3 +258,24 @@ def test_openai_compatible_backend(monkeypatch):
     text, usage = b.generate("sys", "p", temperature=1, seed=1, json_mode=True, model="m2")
     assert text == "hi" and usage == {"prompt_tokens": 3, "output_tokens": 1}
     assert seen == {"url": "https://example.test/v1/chat/completions", "auth": "Bearer abc", "model": "m2"}
+
+
+def test_hung_call_is_abandoned_and_next_model_used(tmp_path):
+    import threading
+    import taskforge.llm as mod
+    mod.time.sleep = lambda s: None
+    release = threading.Event()
+
+    class Hung:
+        model = "a"
+        def generate(self, system, prompt, *, temperature, seed, json_mode, model=None):
+            if model == "a":
+                release.wait(5)
+                return "late", {}
+            return "ok", {}
+
+    llm = LLM(Hung(), model="a", cache_dir=tmp_path, fallbacks=["b"])
+    llm.call_timeout = 0.3
+    assert llm.complete("s", "p", stage="x") == "ok"
+    assert llm.preferred == "b"
+    release.set()

@@ -8,6 +8,7 @@ exactly without an API key or network access.
 
 from __future__ import annotations
 
+import concurrent.futures
 import hashlib
 import json
 import os
@@ -192,6 +193,9 @@ class LLM:
         self.model = model
         self.max_wait = max_wait
         self.disabled: set[str] = set()
+        self.call_timeout = 420.0          # hard wall-clock limit for one request
+        self.preferred: str | None = None  # the model that answered last
+        self._pool = concurrent.futures.ThreadPoolExecutor(max_workers=4)
         self.fallbacks = [m for m in fallbacks if m and m != model]
         self.cache_dir = Path(cache_dir) / "llm"
         self.temperature = temperature
@@ -314,6 +318,26 @@ class LLM:
                 self._log(f"  [{stage}] JSON parse failed (attempt {attempt + 1}): {last_error}")
         raise LLMError(f"[{stage}] model did not return valid JSON after 3 attempts")
 
+    def _generate_with_deadline(self, system, prompt, temperature, seed, json_mode, model, stage):
+        """Run one request with a hard deadline, logging a heartbeat while it waits.
+
+        SDK timeouts are per read, so a server that keeps a connection open can stall a call
+        for a long time; this wall-clock limit cannot be stretched.
+        """
+        future = self._pool.submit(self.backend.generate, system, prompt, temperature=temperature,
+                                   seed=seed, json_mode=json_mode, model=model)
+        start = time.time()
+        while True:
+            waited = time.time() - start
+            if waited >= self.call_timeout:
+                future.cancel()
+                raise RuntimeError(f"{model} gave no answer within {self.call_timeout:.0f}s")
+            try:
+                return future.result(timeout=min(60.0, self.call_timeout - waited))
+            except concurrent.futures.TimeoutError:
+                if time.time() - start < self.call_timeout:
+                    self._log(f"  [{stage}] still waiting on {model} ({time.time() - start:.0f}s)")
+
     def _call_with_retry(self, system, prompt, temperature, seed, json_mode, stage):
         """Retry transient errors and route around unavailable models.
 
@@ -325,6 +349,9 @@ class LLM:
         busy: set[str] = set()
         while True:
             models = [m for m in [self.model] + self.fallbacks if m not in self.disabled]
+            if self.preferred in models:   # start with the model that answered last
+                models.remove(self.preferred)
+                models.insert(0, self.preferred)
             if not models:
                 raise LLMError(f"[{stage}] none of the configured models can be used with this API key")
             model = next((m for m in models if m not in busy), None)
@@ -340,15 +367,15 @@ class LLM:
                 continue
             start = time.time()
             try:
-                text, usage = self.backend.generate(
-                    system, prompt, temperature=temperature, seed=seed, json_mode=json_mode, model=model,
-                )
+                text, usage = self._generate_with_deadline(
+                    system, prompt, temperature, seed, json_mode, model, stage)
                 self.usage.calls += 1
                 self.usage.seconds += time.time() - start
                 self.usage.prompt_tokens += usage.get("prompt_tokens", 0)
                 self.usage.output_tokens += usage.get("output_tokens", 0)
                 self.usage.by_model[model] = self.usage.by_model.get(model, 0) + 1
                 usage["model"] = model
+                self.preferred = model
                 return text, usage
             except LLMError:
                 raise
@@ -383,7 +410,7 @@ def classify_error(msg: str) -> str:
         return "unusable"
     if any(k in msg for k in ("429", "RESOURCE_EXHAUSTED", "quota")):
         return "quota"
-    if any(k in msg for k in ("503", "UNAVAILABLE", "overloaded", "high demand")):
+    if any(k in msg for k in ("503", "UNAVAILABLE", "overloaded", "high demand", "no answer within")):
         return "busy"
     return "other"
 
