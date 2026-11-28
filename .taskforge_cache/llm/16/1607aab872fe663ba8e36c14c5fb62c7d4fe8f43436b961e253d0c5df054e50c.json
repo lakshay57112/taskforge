@@ -1,0 +1,13 @@
+{
+ "stage": "blind",
+ "model": "gemini-3.8-flash",
+ "served_by": "gemini-3.6-flash",
+ "temperature": 0.7,
+ "seed": 1234,
+ "variant": 0,
+ "usage": {
+  "prompt_tokens": 15287,
+  "output_tokens": 356
+ },
+ "response": "I have implemented the `Duration` parameter type according to the specified requirements.\n\n### Changes Made\n\n1. **Class Definition & API Export** (`src/click/types.py`, `src/click/__init__.py`)\n   - Defined `Duration` inheriting from `click.ParamType[datetime.timedelta]` with class attribute `name = \"duration\"`.\n   - Constructor accepts `min` and `max` bounds specified as `timedelta`, duration string, `int`, or `float`, parsing them into `datetime.timedelta` objects.\n   - Re-exported `Duration` as `click.Duration` in `src/click/__init__.py`.\n\n2. **Duration String & Direct Input Parsing**\n   - Implemented `Duration.convert` to parse numeric strings without unit suffixes as seconds into `timedelta` objects.\n   - Implemented regex-based component parsing supporting integer and float values for case-insensitive units (`ms`, `s`, `m`, `h`, `d`, `w`), allowing leading/trailing/inter-component whitespace and summing compound components into a unified `timedelta`.\n   - Handled direct `datetime.timedelta`, `int`, and `float` inputs.\n\n3. **Validation & Error Handling**\n   - Added range validation against inclusive `[min, max]` bounds, raising `click.BadParameter` when a value falls strictly outside the defined bounds.\n   - Handled invalid duration strings, unsupported unit suffixes, malformed numbers, non-numeric inputs, and empty strings by raising `click.BadParameter` containing the invalid input.\n   - Preserved `value=None` handling to return `None` as per Click's default behavior."
+}

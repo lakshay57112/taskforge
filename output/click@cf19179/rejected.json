@@ -1,0 +1,77 @@
+[
+  {
+    "slug": "deprecated-parameter-support",
+    "stage": "novelty",
+    "reason": "feature already exists upstream: [{\"term\": \"deprecated=\", \"base_hits\": [\"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:3008:            deprecated=deprecated,\"], \"history_hits\": [\"5961d31 2024-11-29 Introduce Parameter.deprecated + Command.deprecated message customization (#2271)\", \"9dd1207 2023-08-17 deprecate BaseCom"
+  },
+  {
+    "slug": "config-file-option-decorator",
+    "stage": "build",
+    "reason": "local validation still failing after repairs: feature tests fail with the reference solution: tests/test_tf_config_file_option_decorator.py::test_r3_file_existence_validation_required, tests/test_tf_config_file_option_decorator.py::test_r4_updates_existing_default_map"
+  },
+  {
+    "slug": "command-lifecycle-hooks",
+    "stage": "build",
+    "reason": "local validation still failing after repairs: feature tests fail with the reference solution: tests/test_tf_command_lifecycle_hooks.py::test_r1_constructor_and_decorator_parameters, tests/test_tf_command_lifecycle_hooks.py::test_r2_before_invoke_timing, tests/test_tf_command_lifecycle_hooks.py::test_r3_after_invoke_return_value_and_unaltered_result, tests/test_tf_command_lifecycle_hooks.py::test_r4_decorator_methods_on_command_and_group, tests/test_tf_command_lifecycle_hooks.py::test_r5_nested_g"
+  },
+  {
+    "slug": "custom-interactive-validator",
+    "stage": "novelty",
+    "reason": "feature already exists upstream: [{\"term\": \"value_proc\", \"base_hits\": [\"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:3551:            value_proc=lambda x: self.process_value(ctx, x),\", \"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/termui.py:145:    value_proc: None = None,\", \"cf19179e8e2fd54c601378cec9e0d21bb12b"
+  },
+  {
+    "slug": "shell-completion-custom-provider",
+    "stage": "novelty",
+    "reason": "feature already exists upstream: [{\"term\": \"shell_complete_callback\", \"base_hits\": [], \"history_hits\": []}, {\"term\": \"CompletionItem\", \"base_hits\": [\"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:53:    from .shell_completion import CompletionItem\", \"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:1416:    d"
+  },
+  {
+    "slug": "context-custom-error-handler",
+    "stage": "build",
+    "reason": "local validation still failing after repairs: feature tests pass before the feature exists: tests/test_tf_context_custom_error_handler.py::test_r6_no_exception_handler_defined_default_behavior_unchanged"
+  },
+  {
+    "slug": "argument-nargs-range",
+    "stage": "build",
+    "reason": "could not produce an applicable reference solution"
+  },
+  {
+    "slug": "argument-choice-type",
+    "stage": "novelty",
+    "reason": "feature already exists upstream: [{\"term\": \"Choice\", \"base_hits\": [\"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/__init__.py:57:from .types import Choice as Choice\", \"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:3747:        # Types like ``Choice`` and ``DateTime`` already surround their metavar\", \"cf19179e8e2fd"
+  },
+  {
+    "slug": "context-help-formatter-factory",
+    "stage": "novelty",
+    "reason": "feature already exists upstream: [{\"term\": \"formatter_class\", \"base_hits\": [\"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:315:    formatter_class: type[HelpFormatter] = HelpFormatter\", \"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:643:        this method, set the :attr:`formatter_class` attribute.\", \"cf1"
+  },
+  {
+    "slug": "secure-password-confirmation-prompt",
+    "stage": "novelty",
+    "reason": "feature already exists upstream: [{\"term\": \"confirmation_prompt\", \"base_hits\": [\"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:2911:    :param confirmation_prompt: Prompt a second time to confirm the\", \"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:2966:    confirmation_prompt: bool | str\", \"cf19179e8e2fd5"
+  },
+  {
+    "slug": "custom-group-not-found-handler",
+    "stage": "build",
+    "reason": "local validation still failing after repairs: feature tests fail with the reference solution: tests/test_tf_custom_group_not_found_handler.py::test_custom_handler_accepts_three_arguments, tests/test_tf_custom_group_not_found_handler.py::test_r1_group_init_parameter, tests/test_tf_custom_group_not_found_handler.py::test_r2_group_decorator_parameter, tests/test_tf_custom_group_not_found_handler.py::test_r3_resilient_parsing_bypasses_handler, tests/test_tf_custom_group_not_found_handler.py::test_r3"
+  },
+  {
+    "slug": "context-color-override",
+    "stage": "novelty",
+    "reason": "feature already exists upstream: [{\"term\": \"color=None\", \"base_hits\": [], \"history_hits\": [\"0103c95 2021-04-23 add typing annotations\", \"5a77d69 2021-02-01 initial type checking configuration\", \"079f91a 2020-03-06 move to src directory\"]}, {\"term\": \"resolve_color_default\", \"base_hits\": [\"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src"
+  },
+  {
+    "slug": "command-alias-routing",
+    "stage": "build",
+    "reason": "local validation still failing after repairs: feature tests fail with the reference solution: tests/test_tf_command_alias_routing.py::test_r3_invoked_subcommand_resolved_name, tests/test_tf_command_alias_routing.py::test_r3_invoking_subcommand_via_alias, tests/test_tf_command_alias_routing.py::test_r4_shell_completion_suggests_aliases; reference solution breaks existing tests: tests/test_commands.py::test_aliased_command_canonical_name"
+  },
+  {
+    "slug": "parameter-dependency-validation",
+    "stage": "build",
+    "reason": "could not produce an applicable reference solution"
+  },
+  {
+    "slug": "csv-parameter-type",
+    "stage": "build",
+    "reason": "local validation still failing after repairs: feature tests pass before the feature exists: tests/test_tf_csv_parameter_type.py::test_r6_existing_parameters_unaffected"
+  }
+]

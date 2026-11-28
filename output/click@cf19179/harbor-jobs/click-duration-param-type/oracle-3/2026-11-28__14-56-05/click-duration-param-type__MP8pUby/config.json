@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/home/runner/work/taskforge/taskforge/output/click@cf19179/tasks/click-duration-param-type"
+    },
+    "trial_name": "click-duration-param-type__MP8pUby",
+    "trials_dir": "/home/runner/work/taskforge/taskforge/output/click@cf19179/harbor-jobs/click-duration-param-type/oracle-3/2026-11-28__14-56-05",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "7c85b56e-d36a-43df-983c-9dab81de5e67"
+}

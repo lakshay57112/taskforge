@@ -1,0 +1,187 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..338f822 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -8,9 +8,10 @@ import stat
+ import sys
+ import typing as t
+ import uuid
+-from datetime import datetime
++from datetime import datetime, timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
++import re
+ 
+ from ._compat import _get_argv_encoding
+ from ._compat import open_stream
+@@ -519,6 +520,158 @@ class DateTimeInfoDict(ParamTypeInfoDict):
+     formats: cabc.Sequence[str]
+ 
+ 
++class DurationInfoDict(ParamTypeInfoDict):
++    min: timedelta | None
++    max: timedelta | None
++
++
++class Duration(ParamType[timedelta]):
++    """The Duration type parses duration strings or numeric values into
++    `datetime.timedelta` objects.
++
++    Supported unit suffixes (case-insensitive):
++    - ``ms``: milliseconds
++    - ``s``: seconds
++    - ``m``: minutes
++    - ``h``: hours
++    - ``d``: days
++    - ``w``: weeks
++
++    :param min: The minimum allowed duration.
++    :param max: The maximum allowed duration.
++
++    .. versionadded:: 8.5.1
++    """
++
++    name = "duration"
++
++    min: timedelta | None
++    max: timedelta | None
++
++    _duration_re = re.compile(
++        r"""
++        ^\s*
++        (?:
++            (?P<val>[-+]?\d+(?:\.\d+)?)
++            \s*
++            (?P<unit>ms|s|m|h|d|w)
++            \s*
++        )+
++        \s*$
++        """,
++        re.VERBOSE | re.IGNORECASE,
++    )
++
++    def __init__(
++        self,
++        min: timedelta | str | float | int | None = None,
++        max: timedelta | str | float | int | None = None,
++    ) -> None:
++        self.min = self._parse_bound(min) if min is not None else None
++        self.max = self._parse_bound(max) if max is not None else None
++
++    def to_info_dict(self) -> DurationInfoDict:
++        return {
++            "min": self.min,
++            "max": self.max,
++            **super().to_info_dict(),
++        }
++
++    def _parse_bound(self, value: timedelta | str | float | int) -> timedelta:
++        if isinstance(value, timedelta):
++            return value
++        if isinstance(value, (int, float)):
++            return timedelta(seconds=float(value))
++        if isinstance(value, str):
++            # Check if it's a plain number string
++            try:
++                return timedelta(seconds=float(value))
++            except ValueError:
++                pass
++            return self._parse_duration_string(value, None, None)
++        raise TypeError(f"Invalid bound type: {type(value)}")
++
++    def _parse_duration_string(
++        self, value: str, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        match = self._duration_re.fullmatch(value)
++        if not match:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        # Iterate over all matched units and quantities using finditer
++        total_seconds = 0.0
++        unit_multipliers = {
++            "ms": 0.001,
++            "s": 1.0,
++            "m": 60.0,
++            "h": 3600.0,
++            "d": 86400.0,
++            "w": 604800.0,
++        }
++
++        for m in re.finditer(
++            r"(?P<val>[-+]?\d+(?:\.\d+)?)\s*(?P<unit>ms|s|m|h|d|w)",
++            value,
++            re.IGNORECASE,
++        ):
++            val = float(m.group("val"))
++            unit = m.group("unit").lower()
++            total_seconds += val * unit_multipliers[unit]
++
++        return timedelta(seconds=total_seconds)
++
++    def convert(
++        self,
++        value: t.Any,
++        param: Parameter | None,
++        ctx: Context | None,
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            rv = value
++        elif isinstance(value, (int, float)):
++            rv = timedelta(seconds=float(value))
++        elif isinstance(value, str):
++            val_stripped = value.strip()
++            # Try plain float/int string first
++            try:
++                rv = timedelta(seconds=float(val_stripped))
++            except ValueError:
++                rv = self._parse_duration_string(value, param, ctx)
++        else:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        if self.min is not None and rv < self.min:
++            self.fail(
++                _("{value} is less than the minimum duration of {min}.").format(
++                    value=rv, min=self.min
++                ),
++                param,
++                ctx,
++            )
++
++        if self.max is not None and rv > self.max:
++            self.fail(
++                _("{value} is greater than the maximum duration of {max}.").format(
++                    value=rv, max=self.max
++                ),
++                param,
++                ctx,
++            )
++
++        return rv
++
++    def __repr__(self) -> str:
++        return "Duration"
++
++
+ class DateTime(ParamType[datetime]):
+     """The DateTime type converts date strings into `datetime` objects.
+ 

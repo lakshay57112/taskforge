@@ -1,0 +1,13 @@
+{
+ "stage": "blind",
+ "model": "gemini-3.8-flash",
+ "served_by": "gemini-3.5-flash",
+ "temperature": 0.7,
+ "seed": 1234,
+ "variant": 1,
+ "usage": {
+  "prompt_tokens": 15303,
+  "output_tokens": 364
+ },
+ "response": "An implementation of the `Duration` parameter type has been created according to the specified requirements.\n\n### Summary of Changes\n\n1. **`click.types.Duration` and Re-export (`click.Duration`)**:\n   - Defined `Duration` subclassing `click.ParamType[timedelta]` with `name = \"duration\"`.\n   - Re-exported `Duration` in `click/__init__.py`.\n\n2. **Parsing Duration Strings**:\n   - Implemented `Duration._parse_string` to parse duration strings with unit suffixes (`ms`, `s`, `m`, `h`, `d`, `w`), including compound strings (e.g., `\"1h30m10s\"`, `\"1w 2d\"`) and whitespace-separated components into `datetime.timedelta` objects.\n\n3. **Numeric & `timedelta` Inputs**:\n   - Direct `datetime.timedelta` instances pass through directly (with range check).\n   - Numeric values (`int`, `float`, and numeric strings without units) are converted to duration in seconds (`timedelta(seconds=...)`).\n\n4. **Bounds Validation**:\n   - `min` and `max` parameters accepted in constructor (as `timedelta`, duration string, or numeric seconds).\n   - `Duration.convert` validates range inclusive bounds `[min, max]`, raising `click.BadParameter` when out of range.\n\n5. **Invalid Input Handling**:\n   - Invalid formats, empty strings, malformed numbers, or unknown unit suffixes raise `click.BadParameter` containing the invalid string.\n\n6. **Non-interference**:\n   - Calling `Duration` with `None` returns `None`. Registered `timedelta` with `convert_type`."
+}

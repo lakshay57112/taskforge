@@ -1,0 +1,436 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+....................................sssssssssssssssssssss............... [ 63%]
+...ss................................................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+.......s...........FFFFFFFFFFFFFFFFFFFFFFFFFF........................... [ 75%]
+.............................................................FFF...FFF.. [ 78%]
+.FFF...FFF...FFF...............FFF...FFF...FFF.......................... [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+.....................................                                    [100%]
+=================================== FAILURES ===================================
+_______________ test_r1_public_api_exposure_and_class_definition _______________
+tests/test_tf_duration_param_type.py:11: in test_r1_public_api_exposure_and_class_definition
+    assert hasattr(click, "Duration")
+E   AssertionError: assert False
+E    +  where False = hasattr(click, 'Duration')
+______________ test_r2_parsing_duration_strings[500ms-expected0] _______________
+tests/test_tf_duration_param_type.py:34: in test_r2_parsing_duration_strings
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_______________ test_r2_parsing_duration_strings[10s-expected1] ________________
+tests/test_tf_duration_param_type.py:34: in test_r2_parsing_duration_strings
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+________________ test_r2_parsing_duration_strings[2h-expected2] ________________
+tests/test_tf_duration_param_type.py:34: in test_r2_parsing_duration_strings
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+______________ test_r2_parsing_duration_strings[1m30s-expected3] _______________
+tests/test_tf_duration_param_type.py:34: in test_r2_parsing_duration_strings
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_____________ test_r2_parsing_duration_strings[1h30m10s-expected4] _____________
+tests/test_tf_duration_param_type.py:34: in test_r2_parsing_duration_strings
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+______________ test_r2_parsing_duration_strings[1w 2d-expected5] _______________
+tests/test_tf_duration_param_type.py:34: in test_r2_parsing_duration_strings
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+______________ test_r2_parsing_duration_strings[  5S -expected6] _______________
+tests/test_tf_duration_param_type.py:34: in test_r2_parsing_duration_strings
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+________ test_r2_parsing_duration_strings[1D 2H 3M 4S 500MS-expected7] _________
+tests/test_tf_duration_param_type.py:34: in test_r2_parsing_duration_strings
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+________ test_r3_direct_numeric_and_timedelta_inputs[value0-expected0] _________
+tests/test_tf_duration_param_type.py:51: in test_r3_direct_numeric_and_timedelta_inputs
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+__________ test_r3_direct_numeric_and_timedelta_inputs[30-expected1] ___________
+tests/test_tf_duration_param_type.py:51: in test_r3_direct_numeric_and_timedelta_inputs
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+__________ test_r3_direct_numeric_and_timedelta_inputs[1.5-expected2] __________
+tests/test_tf_duration_param_type.py:51: in test_r3_direct_numeric_and_timedelta_inputs
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+__________ test_r3_direct_numeric_and_timedelta_inputs[90-expected3] ___________
+tests/test_tf_duration_param_type.py:51: in test_r3_direct_numeric_and_timedelta_inputs
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_________ test_r3_direct_numeric_and_timedelta_inputs[45.5-expected4] __________
+tests/test_tf_duration_param_type.py:51: in test_r3_direct_numeric_and_timedelta_inputs
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+______________________ test_r4_bounds_validation_success _______________________
+tests/test_tf_duration_param_type.py:58: in test_r4_bounds_validation_success
+    duration_type = click.Duration(min="10s", max="1m")
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_________________ test_r4_bounds_validation_failure[10s-1m-5s] _________________
+tests/test_tf_duration_param_type.py:73: in test_r4_bounds_validation_failure
+    duration_type = click.Duration(min=min_bound, max=max_bound)
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+________________ test_r4_bounds_validation_failure[10s-1m-90s] _________________
+tests/test_tf_duration_param_type.py:73: in test_r4_bounds_validation_failure
+    duration_type = click.Duration(min=min_bound, max=max_bound)
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_________ test_r4_bounds_validation_failure[min_bound2-max_bound2-12] __________
+tests/test_tf_duration_param_type.py:73: in test_r4_bounds_validation_failure
+    duration_type = click.Duration(min=min_bound, max=max_bound)
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_______________________ test_r5_invalid_input_handling[] _______________________
+tests/test_tf_duration_param_type.py:91: in test_r5_invalid_input_handling
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_____________________ test_r5_invalid_input_handling[abc] ______________________
+tests/test_tf_duration_param_type.py:91: in test_r5_invalid_input_handling
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_____________________ test_r5_invalid_input_handling[500x] _____________________
+tests/test_tf_duration_param_type.py:91: in test_r5_invalid_input_handling
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+______________________ test_r5_invalid_input_handling[1y] ______________________
+tests/test_tf_duration_param_type.py:91: in test_r5_invalid_input_handling
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+____________________ test_r5_invalid_input_handling[1.2.3s] ____________________
+tests/test_tf_duration_param_type.py:91: in test_r5_invalid_input_handling
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+___________________ test_r5_invalid_input_handling[invalid] ____________________
+tests/test_tf_duration_param_type.py:91: in test_r5_invalid_input_handling
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+________________ test_r6_non_interference_and_default_behavior _________________
+tests/test_tf_duration_param_type.py:99: in test_r6_non_interference_and_default_behavior
+    duration_type = click.Duration()
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+____________________ test_integration_click_command_option _____________________
+tests/test_tf_duration_param_type.py:109: in test_integration_click_command_option
+    @click.option("--timeout", type=click.Duration(min="1s", max="1h"))
+                                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_______________________ test_echo_via_pager[test0-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Plain string argument'
+E   assert '' == 'just text\n'
+E     
+E     - just text
+_______________________ test_echo_via_pager[test0- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Plain string argument'
+E   assert '' == 'just text\n'
+E     
+E     - just text
+______________________ test_echo_via_pager[test0- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Plain string argument'
+E   assert '' == 'just text\n'
+E     
+E     - just text
+_______________________ test_echo_via_pager[test1-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Iterable argument'
+E   assert '' == 'iterable\n'
+E     
+E     - iterable
+_______________________ test_echo_via_pager[test1- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Iterable argument'
+E   assert '' == 'iterable\n'
+E     
+E     - iterable
+______________________ test_echo_via_pager[test1- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Iterable argument'
+E   assert '' == 'iterable\n'
+E     
+E     - iterable
+_______________________ test_echo_via_pager[test2-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Generator function argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+_______________________ test_echo_via_pager[test2- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Generator function argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+______________________ test_echo_via_pager[test2- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Generator function argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+_______________________ test_echo_via_pager[test3-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'String generator argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+_______________________ test_echo_via_pager[test3- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'String generator argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+______________________ test_echo_via_pager[test3- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'String generator argument'
+E   assert '' == 'abcabc\n'
+E     
+E     - abcabc
+_______________________ test_echo_via_pager[test4-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Number generator expression argument'
+E   assert '' == '012345\n'
+E     
+E     - 012345
+_______________________ test_echo_via_pager[test4- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Number generator expression argument'
+E   assert '' == '012345\n'
+E     
+E     - 012345
+______________________ test_echo_via_pager[test4- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Number generator expression argument'
+E   assert '' == '012345\n'
+E     
+E     - 012345
+_______________________ test_echo_via_pager[test7-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Keyboard interrupt should not terminate the pager'
+E   assert '' == 'output_befor...ard_interrupt'
+E     
+E     - output_before_keyboard_interrupt
+_______________________ test_echo_via_pager[test7- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Keyboard interrupt should not terminate the pager'
+E   assert '' == 'output_befor...ard_interrupt'
+E     
+E     - output_before_keyboard_interrupt
+______________________ test_echo_via_pager[test7- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Keyboard interrupt should not terminate the pager'
+E   assert '' == 'output_befor...ard_interrupt'
+E     
+E     - output_before_keyboard_interrupt
+_______________________ test_echo_via_pager[test8-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stdout during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+_______________________ test_echo_via_pager[test8- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stdout during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+______________________ test_echo_via_pager[test8- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stdout during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+_______________________ test_echo_via_pager[test9-less] ________________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stderr during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+_______________________ test_echo_via_pager[test9- less] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stderr during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+______________________ test_echo_via_pager[test9- less ] _______________________
+tests/test_utils/test_echo_via_pager.py:182: in test_echo_via_pager
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stderr during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+=========================== short test summary info ============================
+FAILED tests/test_tf_duration_param_type.py::test_r1_public_api_exposure_and_class_definition
+FAILED tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[500ms-expected0]
+FAILED tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[10s-expected1]
+FAILED tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[2h-expected2]
+FAILED tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[1m30s-expected3]
+FAILED tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[1h30m10s-expected4]
+FAILED tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[1w 2d-expected5]
+FAILED tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[  5S -expected6]
+FAILED tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[1D 2H 3M 4S 500MS-expected7]
+FAILED tests/test_tf_duration_param_type.py::test_r3_direct_numeric_and_timedelta_inputs[value0-expected0]
+FAILED tests/test_tf_duration_param_type.py::test_r3_direct_numeric_and_timedelta_inputs[30-expected1]
+FAILED tests/test_tf_duration_param_type.py::test_r3_direct_numeric_and_timedelta_inputs[1.5-expected2]
+FAILED tests/test_tf_duration_param_type.py::test_r3_direct_numeric_and_timedelta_inputs[90-expected3]
+FAILED tests/test_tf_duration_param_type.py::test_r3_direct_numeric_and_timedelta_inputs[45.5-expected4]
+FAILED tests/test_tf_duration_param_type.py::test_r4_bounds_validation_success
+FAILED tests/test_tf_duration_param_type.py::test_r4_bounds_validation_failure[10s-1m-5s]
+FAILED tests/test_tf_duration_param_type.py::test_r4_bounds_validation_failure[10s-1m-90s]
+FAILED tests/test_tf_duration_param_type.py::test_r4_bounds_validation_failure[min_bound2-max_bound2-12]
+FAILED tests/test_tf_duration_param_type.py::test_r5_invalid_input_handling[]
+FAILED tests/test_tf_duration_param_type.py::test_r5_invalid_input_handling[abc]
+FAILED tests/test_tf_duration_param_type.py::test_r5_invalid_input_handling[500x]
+FAILED tests/test_tf_duration_param_type.py::test_r5_invalid_input_handling[1y]
+FAILED tests/test_tf_duration_param_type.py::test_r5_invalid_input_handling[1.2.3s]
+FAILED tests/test_tf_duration_param_type.py::test_r5_invalid_input_handling[invalid]
+FAILED tests/test_tf_duration_param_type.py::test_r6_non_interference_and_default_behavior
+FAILED tests/test_tf_duration_param_type.py::test_integration_click_command_option
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less ]
+50 failed, 2410 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.44s

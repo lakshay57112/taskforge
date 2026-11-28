@@ -1,0 +1,317 @@
+[
+{
+"stage": "propose",
+"index": 0,
+"key": "f74d821a0556d4c77a10929c5f5c06678ce34c3818e88cca8341f49e43c6a0a7"
+},
+{
+"stage": "spec",
+"index": 0,
+"key": "e341b1f21fef2adf9c0e72bc97abe4baca2f3856d7c6333e6942aef498d62ef4"
+},
+{
+"stage": "solution",
+"index": 0,
+"key": "d472cbed011fbff382b282fc044bf6516a8145aa50af38daaa06d26868c004fd"
+},
+{
+"stage": "tests",
+"index": 0,
+"key": "2e769070790c5376894bcde15ca4f9069500dfb3b3348ed4b00f0ee7acc0f31d"
+},
+{
+"stage": "fix",
+"index": 0,
+"key": "6707d2bb618425ded773314fcd3afe529779e1b664269aa50f8a946105a53a5d"
+},
+{
+"stage": "breaker",
+"index": 0,
+"key": "2e1a9f1ccb7f4893ee82d7a5ee7df0e132b57d228c556dfc96b32709fc21bf52"
+},
+{
+"stage": "blind",
+"index": 0,
+"key": "1607aab872fe663ba8e36c14c5fb62c7d4fe8f43436b961e253d0c5df054e50c"
+},
+{
+"stage": "blind",
+"index": 1,
+"key": "90f4e47eab3caa77f4e1d2a506d1bfd98f11da6a4f0bce7cfc5ebe4d547f5fe6"
+},
+{
+"stage": "blind",
+"index": 2,
+"key": "a6c43334fd2c366cc885665ee45efade377bf0c7afbad2d50cc38d4dc7ff63ba"
+},
+{
+"stage": "spec",
+"index": 1,
+"key": "761211c244178f5d8b79852e8fd8f938c74bb5eb1c91de812a2fc6baf89402bb"
+},
+{
+"stage": "solution",
+"index": 1,
+"key": "754d72205c91807c836c3bc76de2cacfc256c2926f2f90dbab301bd0acab841d"
+},
+{
+"stage": "tests",
+"index": 1,
+"key": "0a11a2386df064dae346c0072bdae0ad4d2ace9c9a224030f86e4ebff6f21420"
+},
+{
+"stage": "fix",
+"index": 1,
+"key": "d723126ee8e1f2c845149ebf4dfe2e7c49df71edb36ec90951af18d27c25ec91"
+},
+{
+"stage": "fix",
+"index": 2,
+"key": "afeae94b3014d50b7a16fabc30f4323480baa55186ad12e6cacd4105a8952773"
+},
+{
+"stage": "fix",
+"index": 3,
+"key": "43082e3e22588556eb2f57d2c53b53b28c340aea1176b0fcc4379fb862792fb7"
+},
+{
+"stage": "fix",
+"index": 4,
+"key": "837da9a4d1949f2b3d41f5f04c95a47881de3184297278916e6bd01f449a7827"
+},
+{
+"stage": "spec",
+"index": 2,
+"key": "0a3d6fae1f6b7046b30e578d940f20a7de01610145c2f5fdfbcdd9fd4e4de53a"
+},
+{
+"stage": "solution",
+"index": 2,
+"key": "f403eadcc2e3dd489922a00569b61f9a6fbd699ca5a99d2113131571737080aa"
+},
+{
+"stage": "tests",
+"index": 2,
+"key": "d933c7f4834cedd05b11faedf7de79bf9fd8f481abc1fccc41ba3db69efcaa94"
+},
+{
+"stage": "fix",
+"index": 5,
+"key": "c49afbd4af7e284f12dbc56b7da74f6597df75648d96a8cfe1e219f4bd0a78e1"
+},
+{
+"stage": "fix",
+"index": 6,
+"key": "70890bfa434d4c30606513753c911fb514f10ae05a652e9c54b694b1ee5306cc"
+},
+{
+"stage": "fix",
+"index": 7,
+"key": "58c8c9386e1c689bef50638b3b221f96ccb586405c8af40aad1dcb2a30649e5a"
+},
+{
+"stage": "fix",
+"index": 8,
+"key": "159f1a746bbaceef8a8774f0eadb3ad784ef799942ea1821f1947f87fa3d1d75"
+},
+{
+"stage": "propose",
+"index": 1,
+"key": "328a47dc75a3c08b2d751d7aa785987faf6947b20cffad9d113664ef3d45ab7e"
+},
+{
+"stage": "spec",
+"index": 3,
+"key": "59402e910e0ee10328dd7579f54394b2646822352dc1837a70ff05adfb4db8e7"
+},
+{
+"stage": "solution",
+"index": 3,
+"key": "1b8ba363ce4b17865d01fd20de194e1ee9f68dc23dad42dc8cfd48de6bf5bd52"
+},
+{
+"stage": "solution",
+"index": 4,
+"key": "c21e71f16fbf40dafda08861a544ae8b8aa9cad30fcb886479784010fbb9e8c5"
+},
+{
+"stage": "tests",
+"index": 3,
+"key": "96ecde4b2530eaf0c057597483c654fc1ad1fbd6693edbe04874331a44ece301"
+},
+{
+"stage": "fix",
+"index": 9,
+"key": "48128ddf3bac22423ca3a41d6a8d79cfecb7a5d223ee4f3c58ebe7d8342e0531"
+},
+{
+"stage": "fix",
+"index": 10,
+"key": "0f5ffb5a58739855c610b0686ca42391be577fd04703a95245387d32b7f25bac"
+},
+{
+"stage": "fix",
+"index": 11,
+"key": "fdeadcb6e3b5af962bba82405c7331c0236742011ab38d14f9796807c3a10b44"
+},
+{
+"stage": "fix",
+"index": 12,
+"key": "7f8b7873a22160bd4d60626e61fd11074a1a017e1cec21b3750c76925e2fd667"
+},
+{
+"stage": "spec",
+"index": 4,
+"key": "d14e7a365f0442333e8848c9e20356dd9e09efbbc295f3c5a662cdc83d87261b"
+},
+{
+"stage": "solution",
+"index": 5,
+"key": "3561e976cef72f1d278bf0ca7355f300be57a5d172a9df116a22d4b23d1baee1"
+},
+{
+"stage": "solution",
+"index": 6,
+"key": "a18ce036292505e1ba524aa2b875ec605b888393637c56911a2a0ac740d1a58b"
+},
+{
+"stage": "solution",
+"index": 7,
+"key": "b1028393dd2e1f83614badc975a7767cd469799796af599ae69617a8fb3c7382"
+},
+{
+"stage": "propose",
+"index": 2,
+"key": "9fe369076d4ab27dc624e7029dfe5bd98669d25ee77bb2600419d7aed6e9e444"
+},
+{
+"stage": "spec",
+"index": 5,
+"key": "8bbd0193c59587972b3f9f229e3467dec3f8e08ccd64ce7d4f7363d83118914d"
+},
+{
+"stage": "solution",
+"index": 8,
+"key": "e37031f6c718d4a05562df8ed0eb7ee19bd3bfbc8801e3ad23c23666c5a814fa"
+},
+{
+"stage": "tests",
+"index": 4,
+"key": "e01b6488deebc3d6ac6f8d767b87f64796dae4d82cab49d9df4f9a152631aee1"
+},
+{
+"stage": "fix",
+"index": 13,
+"key": "1bc7c79fa7fa095fad23593bb9c8a929489d128cc24e95c75aa845d947a56d03"
+},
+{
+"stage": "fix",
+"index": 14,
+"key": "050e6843ff379329776af08dee99e79452b2b5ee1b872f078a9cc8d91d9e32f0"
+},
+{
+"stage": "fix",
+"index": 15,
+"key": "705fda065993f78a6638be9c808e2e1b1bbb75ff37a08719e67bae4f2775e9ca"
+},
+{
+"stage": "fix",
+"index": 16,
+"key": "ebf92799b1664e6a093a85a2993a0d50060da78c35558844d2af5f82a9c6d959"
+},
+{
+"stage": "propose",
+"index": 3,
+"key": "099162105467c6c770819fddd5de207f194bcc0adc3436289b0e370d017ef468"
+},
+{
+"stage": "spec",
+"index": 6,
+"key": "8f64911c2a3f03037db50402d94e9da061f3160a820703e20418478f8fa0e2b7"
+},
+{
+"stage": "solution",
+"index": 9,
+"key": "255217c397af5f56fb63e48a570f535b0e5bb0cd1de3c7d36754c39511e2966e"
+},
+{
+"stage": "tests",
+"index": 5,
+"key": "7d0fafbac17386452011af14c55755937fbe8e0dd0f8b8a737959fe38237a8bc"
+},
+{
+"stage": "fix",
+"index": 17,
+"key": "20d6bafed9da007fdf582a0aefcaf71a34db0834183d2b8a3ccbcc266dccd09f"
+},
+{
+"stage": "fix",
+"index": 18,
+"key": "4a852fa9a7620490fb28abf75d06337634ad7262e36ff61d7b1eda5b0ecc3e9b"
+},
+{
+"stage": "fix",
+"index": 19,
+"key": "8c757278e73cb0fb8836ce06e528971460de6dc9d658a6dde3245416e6ca70d5"
+},
+{
+"stage": "fix",
+"index": 20,
+"key": "3efb2fffba65d42b73615c721ffef28f3eca7f94039feac305f3ac05cf63f5eb"
+},
+{
+"stage": "spec",
+"index": 7,
+"key": "99475356ee7cacd76f5df51832bc2d1c709338b3f2dccd5066667064789bf30e"
+},
+{
+"stage": "solution",
+"index": 10,
+"key": "818dd9313406b980982cde0807bcd685f7749bbf8a89887adebc996d0847edf9"
+},
+{
+"stage": "solution",
+"index": 11,
+"key": "0a9e0db6705425f1d29ee1f4370d30aba1f6d4a9f01ed5c01472859c85f1e2f6"
+},
+{
+"stage": "solution",
+"index": 12,
+"key": "28c68c4ff0a08ab45ef61d9813623f871dca737a0351ad4183dfc3d447d5bc66"
+},
+{
+"stage": "spec",
+"index": 8,
+"key": "93b488d44d6e79ae5427d082d1ba2d441e3b15a8a168c59c3203dfff08f0ac9f"
+},
+{
+"stage": "solution",
+"index": 13,
+"key": "4b3fbcc56ecc265a53ac3ce07a9732823b85978b226b5a3ea40355f81072f4e8"
+},
+{
+"stage": "tests",
+"index": 6,
+"key": "1f8b3fab05fd57dcda6a963ec3bf02d2a868a75f87fdc1b64e7f71f36e213b0a"
+},
+{
+"stage": "fix",
+"index": 21,
+"key": "5e443c483a6f3e6a7124e829492b7e1b71886f22a3dc285d0f28f0689fc33023"
+},
+{
+"stage": "fix",
+"index": 22,
+"key": "d4581594e8fb81cfc8d703e00e96e0a5214d2105f9389165eaadcd29d3497a69"
+},
+{
+"stage": "fix",
+"index": 23,
+"key": "db8a27c3ed7e30cb3af8b876e97e830da0b694879806082709400f29700b7603"
+},
+{
+"stage": "fix",
+"index": 24,
+"key": "898c41c34b234e9c7d88aef0a92d1ec3f690003771236e9865e9d8a9d91469aa"
+}
+]

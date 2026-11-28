@@ -1,0 +1,414 @@
+{
+  "run": {
+    "generator": "taskforge 0.1.0",
+    "repo": "pallets/click",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "base_ref": "8.5.1",
+    "model": "gemini-3.8-flash",
+    "llm_mode": "live",
+    "seed": 1234,
+    "usage": {
+      "api_calls": 63,
+      "cache_hits": 0,
+      "prompt_tokens": 1830106,
+      "output_tokens": 87175,
+      "api_seconds": 1902.5,
+      "requests_by_stage": {
+        "blind": 3,
+        "breaker": 1,
+        "fix": 25,
+        "propose": 4,
+        "solution": 14,
+        "spec": 9,
+        "tests": 7
+      },
+      "calls_by_model": {
+        "gemini-3.5-flash": 3,
+        "gemini-3.5-flash-lite": 55,
+        "gemini-3.6-flash": 4,
+        "gemini-3.8-flash": 1
+      }
+    },
+    "seconds": 4412.0,
+    "requested_tasks": 2,
+    "p2p_count": 2406
+  },
+  "summary": {
+    "tasks_built": 1,
+    "candidates_rejected": 15,
+    "distinct_areas": 1,
+    "distinct_axes": 1,
+    "local_validation_passed": 1,
+    "harbor_validated": 1
+  },
+  "overlap": {
+    "matrix": {
+      "click-duration-param-type": {
+        "click-duration-param-type": 1.0
+      }
+    },
+    "max_pairwise": 0.0,
+    "mean_pairwise": 0.0
+  },
+  "tasks": [
+    {
+      "task_id": "click-duration-param-type",
+      "title": "Duration Parameter Type for Time Duration Strings",
+      "area": "types",
+      "axis": "parsing",
+      "requirements": 6,
+      "f2p": 26,
+      "p2p_count": 2382,
+      "local": {
+        "nop": {
+          "reward": 0.0,
+          "f2p_passed": 0,
+          "f2p_total": 26,
+          "p2p_failed": 0
+        },
+        "oracle": {
+          "reward": 1.0,
+          "f2p_passed": 26,
+          "f2p_total": 26,
+          "p2p_failed": 0
+        },
+        "problems": []
+      },
+      "quality": {
+        "cheat_catch_rate": "3/3",
+        "mutation_score": 0.667,
+        "blind_solve_rate": "0/2",
+        "difficulty": "hard",
+        "spec_gaps_fixed": 0
+      },
+      "details": {
+        "cheats_valid": 3,
+        "cheats_caught": 3,
+        "cheat_catch_rate": "3/3",
+        "initial_status": [
+          "caught",
+          "caught",
+          "caught"
+        ],
+        "harden_rounds": 0,
+        "cheats": [
+          {
+            "n": 1,
+            "strategy": "Do not convert numeric `int` or `float` values passed as `min` or `max` in `Duration.__init__` into `datetime.timedelta` objects.",
+            "violates": "R1, R4",
+            "status": "caught",
+            "feature_tests_passed": "0/26"
+          },
+          {
+            "n": 2,
+            "strategy": "Parse duration string unit components using an integer-only regular expression, failing to support floating-point quantities with unit suffixes (e.g. `\"1.5h\"`).",
+            "violates": "R2",
+            "status": "caught",
+            "feature_tests_passed": "0/26"
+          },
+          {
+            "n": 3,
+            "strategy": "Return `datetime.timedelta` input values immediately in `Duration.convert` without performing `min` and `max` bounds validation.",
+            "violates": "R3, R4",
+            "status": "caught",
+            "feature_tests_passed": "0/26"
+          }
+        ],
+        "mutants_run": 12,
+        "mutants_killed": 8,
+        "mutation_score": 0.667,
+        "survivors": [
+          {
+            "file": "src/click/types.py",
+            "line": 646,
+            "mutant": "_(\"{value!r} is a valid duration.\").format(value=value),",
+            "killed": false
+          },
+          {
+            "file": "src/click/types.py",
+            "line": 543,
+            "mutant": ".. versionadded:: 9.5.1",
+            "killed": false
+          },
+          {
+            "file": "src/click/types.py",
+            "line": 537,
+            "mutant": "+ ``d``: days",
+            "killed": false
+          },
+          {
+            "file": "src/click/types.py",
+            "line": 584,
+            "mutant": "return None",
+            "killed": false
+          }
+        ],
+        "solvers": 2,
+        "rewards_before": [
+          0.0,
+          0.0
+        ],
+        "rewards_after_clarify": [],
+        "blind_solve_rate": "0/2",
+        "spec_gaps_found": 0,
+        "spec_gaps": [],
+        "difficulty": "hard",
+        "attempts": [
+          {
+            "solver": 0,
+            "reward": 0.0,
+            "status": "edits_failed",
+            "failed": [
+              "tests/test_tf_duration_param_type.py::test_integration_click_command_option",
+              "tests/test_tf_duration_param_type.py::test_r1_public_api_exposure_and_class_definition",
+              "tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[  5S -expected6]",
+              "tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[10s-expected1]",
+              "tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[1D 2H 3M 4S 500MS-expected7]",
+              "tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[1h30m10s-expected4]",
+              "tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[1m30s-expected3]",
+              "tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[1w 2d-expected5]",
+              "tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[2h-expected2]",
+              "tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[500ms-expected0]",
+              "tests/test_tf_duration_param_type.py::test_r3_direct_numeric_and_timedelta_inputs[1.5-expected2]",
+              "tests/test_tf_duration_param_type.py::test_r3_direct_numeric_and_timedelta_inputs[30-expected1]",
+              "tests/test_tf_duration_param_type.py::test_r3_direct_numeric_and_timedelta_inputs[45.5-expected4]",
+              "tests/test_tf_duration_param_type.py::test_r3_direct_numeric_and_timedelta_inputs[90-expected3]",
+              "tests/test_tf_duration_param_type.py::test_r3_direct_numeric_and_timedelta_inputs[value0-expected0]",
+              "tests/test_tf_duration_param_type.py::test_r4_bounds_validation_failure[10s-1m-5s]",
+              "tests/test_tf_duration_param_type.py::test_r4_bounds_validation_failure[10s-1m-90s]",
+              "tests/test_tf_duration_param_type.py::test_r4_bounds_validation_failure[min_bound2-max_bound2-12]",
+              "tests/test_tf_duration_param_type.py::test_r4_bounds_validation_success",
+              "tests/test_tf_duration_param_type.py::test_r5_invalid_input_handling[1.2.3s]",
+              "tests/test_tf_duration_param_type.py::test_r5_invalid_input_handling[1y]",
+              "tests/test_tf_duration_param_type.py::test_r5_invalid_input_handling[500x]",
+              "tests/test_tf_duration_param_type.py::test_r5_invalid_input_handling[]",
+              "tests/test_tf_duration_param_type.py::test_r5_invalid_input_handling[abc]",
+              "tests/test_tf_duration_param_type.py::test_r5_invalid_input_handling[invalid]",
+              "tests/test_tf_duration_param_type.py::test_r6_non_interference_and_default_behavior"
+            ]
+          },
+          {
+            "solver": 1,
+            "reward": 0.0,
+            "status": "ok",
+            "failed": [
+              "tests/test_tf_duration_param_type.py::test_integration_click_command_option",
+              "tests/test_tf_duration_param_type.py::test_r1_public_api_exposure_and_class_definition",
+              "tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[  5S -expected6]",
+              "tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[10s-expected1]",
+              "tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[1D 2H 3M 4S 500MS-expected7]",
+              "tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[1h30m10s-expected4]",
+              "tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[1m30s-expected3]",
+              "tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[1w 2d-expected5]",
+              "tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[2h-expected2]",
+              "tests/test_tf_duration_param_type.py::test_r2_parsing_duration_strings[500ms-expected0]",
+              "tests/test_tf_duration_param_type.py::test_r3_direct_numeric_and_timedelta_inputs[1.5-expected2]",
+              "tests/test_tf_duration_param_type.py::test_r3_direct_numeric_and_timedelta_inputs[30-expected1]",
+              "tests/test_tf_duration_param_type.py::test_r3_direct_numeric_and_timedelta_inputs[45.5-expected4]",
+              "tests/test_tf_duration_param_type.py::test_r3_direct_numeric_and_timedelta_inputs[90-expected3]",
+              "tests/test_tf_duration_param_type.py::test_r3_direct_numeric_and_timedelta_inputs[value0-expected0]",
+              "tests/test_tf_duration_param_type.py::test_r4_bounds_validation_failure[10s-1m-5s]",
+              "tests/test_tf_duration_param_type.py::test_r4_bounds_validation_failure[10s-1m-90s]",
+              "tests/test_tf_duration_param_type.py::test_r4_bounds_validation_failure[min_bound2-max_bound2-12]",
+              "tests/test_tf_duration_param_type.py::test_r4_bounds_validation_success",
+              "tests/test_tf_duration_param_type.py::test_r5_invalid_input_handling[1.2.3s]",
+              "tests/test_tf_duration_param_type.py::test_r5_invalid_input_handling[1y]",
+              "tests/test_tf_duration_param_type.py::test_r5_invalid_input_handling[500x]",
+              "tests/test_tf_duration_param_type.py::test_r5_invalid_input_handling[]",
+              "tests/test_tf_duration_param_type.py::test_r5_invalid_input_handling[abc]",
+              "tests/test_tf_duration_param_type.py::test_r5_invalid_input_handling[invalid]",
+              "tests/test_tf_duration_param_type.py::test_r6_non_interference_and_default_behavior"
+            ],
+            "p2p_failed": 2406
+          }
+        ]
+      },
+      "fix_rounds": 1,
+      "fixes": [
+        {
+          "round": 1,
+          "diagnosis": "`test_r6_non_interference_and_default_behavior` incorrectly called `duration_type.convert(None, None, None)` instead of calling the `Duration` instance directly (`duration_type(None)`), which invokes `ParamType.__call__` to return `None` as specified in R6.",
+          "changed": [
+            "tests"
+          ]
+        }
+      ],
+      "touched_symbols": [
+        "module:src/click/__init__.py",
+        "module:src/click/types.py",
+        "new:DateTime",
+        "new:Duration",
+        "new:DurationInfoDict",
+        "new:__init__",
+        "new:__repr__",
+        "new:_parse_bound",
+        "new:_parse_duration_string",
+        "new:convert",
+        "new:to_info_dict"
+      ],
+      "novelty": {
+        "terms": [
+          {
+            "term": "class Duration",
+            "base_hits": [],
+            "history_hits": []
+          },
+          {
+            "term": "DurationParamType",
+            "base_hits": [],
+            "history_hits": []
+          }
+        ],
+        "exists": false,
+        "checked": 2
+      },
+      "seconds": 2507.9,
+      "harbor": {
+        "nop_reward": 0.0,
+        "oracle_rewards": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p2p_calibrated_out": [
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less ]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0-less]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less ]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1-less]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less ]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2-less]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less ]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3-less]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less ]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4-less]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less ]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7-less]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less ]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8-less]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less ]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less]",
+          "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9-less]"
+        ],
+        "passed": true,
+        "stable": true,
+        "lint": [
+          "output/click@cf19179/tasks/click-duration-param-type/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+        ],
+        "trials": [
+          {
+            "agent": "nop",
+            "reward": 0.0,
+            "seconds": 19.8,
+            "command": "harbor run -p /home/runner/work/taskforge/taskforge/output/click@cf19179/tasks/click-duration-param-type -a nop -k 1 -o /home/runner/work/taskforge/taskforge/output/click@cf19179/harbor-jobs/click-duration-param-type/nop-recheck --no-delete -y",
+            "verifier_dir": "/home/runner/work/taskforge/taskforge/output/click@cf19179/harbor-jobs/click-duration-param-type/nop-recheck/2026-11-28__14-55-05/click-duration-param-type__ra7Y6jG/verifier"
+          },
+          {
+            "agent": "oracle",
+            "reward": 1.0,
+            "seconds": 19.9,
+            "command": "harbor run -p /home/runner/work/taskforge/taskforge/output/click@cf19179/tasks/click-duration-param-type -a oracle -k 1 -o /home/runner/work/taskforge/taskforge/output/click@cf19179/harbor-jobs/click-duration-param-type/oracle-1 --no-delete -y",
+            "verifier_dir": "/home/runner/work/taskforge/taskforge/output/click@cf19179/harbor-jobs/click-duration-param-type/oracle-1/2026-11-28__14-55-25/click-duration-param-type__HigjWDt/verifier"
+          },
+          {
+            "agent": "oracle",
+            "reward": 1.0,
+            "seconds": 19.8,
+            "command": "harbor run -p /home/runner/work/taskforge/taskforge/output/click@cf19179/tasks/click-duration-param-type -a oracle -k 1 -o /home/runner/work/taskforge/taskforge/output/click@cf19179/harbor-jobs/click-duration-param-type/oracle-2 --no-delete -y",
+            "verifier_dir": "/home/runner/work/taskforge/taskforge/output/click@cf19179/harbor-jobs/click-duration-param-type/oracle-2/2026-11-28__14-55-45/click-duration-param-type__7K7GiFc/verifier"
+          },
+          {
+            "agent": "oracle",
+            "reward": 1.0,
+            "seconds": 19.8,
+            "command": "harbor run -p /home/runner/work/taskforge/taskforge/output/click@cf19179/tasks/click-duration-param-type -a oracle -k 1 -o /home/runner/work/taskforge/taskforge/output/click@cf19179/harbor-jobs/click-duration-param-type/oracle-3 --no-delete -y",
+            "verifier_dir": "/home/runner/work/taskforge/taskforge/output/click@cf19179/harbor-jobs/click-duration-param-type/oracle-3/2026-11-28__14-56-05/click-duration-param-type__MP8pUby/verifier"
+          }
+        ]
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "slug": "deprecated-parameter-support",
+      "stage": "novelty",
+      "reason": "feature already exists upstream: [{\"term\": \"deprecated=\", \"base_hits\": [\"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:3008:            deprecated=deprecated,\"], \"history_hits\": [\"5961d31 2024-11-29 Introduce Parameter.deprecated + Command.deprecated message customization (#2271)\", \"9dd1207 2023-08-17 deprecate BaseCom"
+    },
+    {
+      "slug": "config-file-option-decorator",
+      "stage": "build",
+      "reason": "local validation still failing after repairs: feature tests fail with the reference solution: tests/test_tf_config_file_option_decorator.py::test_r3_file_existence_validation_required, tests/test_tf_config_file_option_decorator.py::test_r4_updates_existing_default_map"
+    },
+    {
+      "slug": "command-lifecycle-hooks",
+      "stage": "build",
+      "reason": "local validation still failing after repairs: feature tests fail with the reference solution: tests/test_tf_command_lifecycle_hooks.py::test_r1_constructor_and_decorator_parameters, tests/test_tf_command_lifecycle_hooks.py::test_r2_before_invoke_timing, tests/test_tf_command_lifecycle_hooks.py::test_r3_after_invoke_return_value_and_unaltered_result, tests/test_tf_command_lifecycle_hooks.py::test_r4_decorator_methods_on_command_and_group, tests/test_tf_command_lifecycle_hooks.py::test_r5_nested_g"
+    },
+    {
+      "slug": "custom-interactive-validator",
+      "stage": "novelty",
+      "reason": "feature already exists upstream: [{\"term\": \"value_proc\", \"base_hits\": [\"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:3551:            value_proc=lambda x: self.process_value(ctx, x),\", \"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/termui.py:145:    value_proc: None = None,\", \"cf19179e8e2fd54c601378cec9e0d21bb12b"
+    },
+    {
+      "slug": "shell-completion-custom-provider",
+      "stage": "novelty",
+      "reason": "feature already exists upstream: [{\"term\": \"shell_complete_callback\", \"base_hits\": [], \"history_hits\": []}, {\"term\": \"CompletionItem\", \"base_hits\": [\"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:53:    from .shell_completion import CompletionItem\", \"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:1416:    d"
+    },
+    {
+      "slug": "context-custom-error-handler",
+      "stage": "build",
+      "reason": "local validation still failing after repairs: feature tests pass before the feature exists: tests/test_tf_context_custom_error_handler.py::test_r6_no_exception_handler_defined_default_behavior_unchanged"
+    },
+    {
+      "slug": "argument-nargs-range",
+      "stage": "build",
+      "reason": "could not produce an applicable reference solution"
+    },
+    {
+      "slug": "argument-choice-type",
+      "stage": "novelty",
+      "reason": "feature already exists upstream: [{\"term\": \"Choice\", \"base_hits\": [\"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/__init__.py:57:from .types import Choice as Choice\", \"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:3747:        # Types like ``Choice`` and ``DateTime`` already surround their metavar\", \"cf19179e8e2fd"
+    },
+    {
+      "slug": "context-help-formatter-factory",
+      "stage": "novelty",
+      "reason": "feature already exists upstream: [{\"term\": \"formatter_class\", \"base_hits\": [\"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:315:    formatter_class: type[HelpFormatter] = HelpFormatter\", \"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:643:        this method, set the :attr:`formatter_class` attribute.\", \"cf1"
+    },
+    {
+      "slug": "secure-password-confirmation-prompt",
+      "stage": "novelty",
+      "reason": "feature already exists upstream: [{\"term\": \"confirmation_prompt\", \"base_hits\": [\"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:2911:    :param confirmation_prompt: Prompt a second time to confirm the\", \"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:2966:    confirmation_prompt: bool | str\", \"cf19179e8e2fd5"
+    },
+    {
+      "slug": "custom-group-not-found-handler",
+      "stage": "build",
+      "reason": "local validation still failing after repairs: feature tests fail with the reference solution: tests/test_tf_custom_group_not_found_handler.py::test_custom_handler_accepts_three_arguments, tests/test_tf_custom_group_not_found_handler.py::test_r1_group_init_parameter, tests/test_tf_custom_group_not_found_handler.py::test_r2_group_decorator_parameter, tests/test_tf_custom_group_not_found_handler.py::test_r3_resilient_parsing_bypasses_handler, tests/test_tf_custom_group_not_found_handler.py::test_r3"
+    },
+    {
+      "slug": "context-color-override",
+      "stage": "novelty",
+      "reason": "feature already exists upstream: [{\"term\": \"color=None\", \"base_hits\": [], \"history_hits\": [\"0103c95 2021-04-23 add typing annotations\", \"5a77d69 2021-02-01 initial type checking configuration\", \"079f91a 2020-03-06 move to src directory\"]}, {\"term\": \"resolve_color_default\", \"base_hits\": [\"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src"
+    },
+    {
+      "slug": "command-alias-routing",
+      "stage": "build",
+      "reason": "local validation still failing after repairs: feature tests fail with the reference solution: tests/test_tf_command_alias_routing.py::test_r3_invoked_subcommand_resolved_name, tests/test_tf_command_alias_routing.py::test_r3_invoking_subcommand_via_alias, tests/test_tf_command_alias_routing.py::test_r4_shell_completion_suggests_aliases; reference solution breaks existing tests: tests/test_commands.py::test_aliased_command_canonical_name"
+    },
+    {
+      "slug": "parameter-dependency-validation",
+      "stage": "build",
+      "reason": "could not produce an applicable reference solution"
+    },
+    {
+      "slug": "csv-parameter-type",
+      "stage": "build",
+      "reason": "local validation still failing after repairs: feature tests pass before the feature exists: tests/test_tf_csv_parameter_type.py::test_r6_existing_parameters_unaffected"
+    }
+  ]
+}
