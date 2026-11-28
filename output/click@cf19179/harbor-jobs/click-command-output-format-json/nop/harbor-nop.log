@@ -1,0 +1,26 @@
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:19 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 19s
+Results written to 
+/home/runner/work/taskforge/taskforge/output/click@cf19179/harbor-jobs/click-com
+mand-output-format-json/nop/2026-11-28__14-47-46/result.json
+Inspect results by running `harbor view 
+/home/runner/work/taskforge/taskforge/output/click@cf19179/harbor-jobs/click-com
+mand-output-format-json/nop`
+Share results by running `harbor upload 
+/home/runner/work/taskforge/taskforge/output/click@cf19179/harbor-jobs/click-com
+mand-output-format-json/nop/2026-11-28__14-47-46`
+

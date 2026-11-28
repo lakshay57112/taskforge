@@ -1,0 +1,131 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..bd6cc69 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -550,6 +550,17 @@ class Context:
+             "auto_envvar_prefix": self.auto_envvar_prefix,
+         }
+ 
++    def to_json_help(self, indent: int | None = None) -> str:
++        """Render the command's complete structured JSON representation
++        using :meth:`Command.to_json_dict`.
++
++        .. versionadded:: 8.5.1
++        """
++        import json
++
++        data = self.command.to_json_dict(self)
++        return json.dumps(data, indent=indent)
++
+     def __enter__(self) -> Self:
+         self._depth += 1
+         push_context(self)
+@@ -1077,7 +1088,9 @@ class Command:
+         self.hidden = hidden
+         self.deprecated = deprecated
+ 
+-    def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
++    def to_info_dict(self, ctx: Context | None = None) -> dict[str, t.Any]:
++        if ctx is None:
++            ctx = self.context_class(self, info_name=self.name)
+         return {
+             "name": self.name,
+             "params": [param.to_info_dict() for param in self.get_params(ctx)],
+@@ -1088,6 +1101,42 @@ class Command:
+             "deprecated": self.deprecated,
+         }
+ 
++    def to_json_dict(self, ctx: Context | None = None) -> dict[str, t.Any]:
++        """Gather structural metadata about the command in a fully
++        JSON-serializable dictionary.
++
++        .. versionadded:: 8.5.1
++        """
++        if ctx is None:
++            ctx = self.context_class(self, info_name=self.name)
++
++        info = {
++            "name": ctx.info_name,
++            "params": [param.to_info_dict() for param in self.params],
++            "help": self.help,
++            "epilog": self.epilog,
++            "short_help": self.short_help,
++            "hidden": self.hidden,
++            "deprecated": self.deprecated,
++        }
++
++        def _clean(val: t.Any) -> t.Any:
++            if val is UNSET or val is None:
++                return None
++            if isinstance(val, (str, int, float, bool)):
++                return val
++            if isinstance(val, (list, tuple)):
++                return [_clean(x) for x in val]
++            if isinstance(val, dict):
++                return {str(k): _clean(v) for k, v in val.items()}
++            if hasattr(val, "to_info_dict") and callable(val.to_info_dict):
++                return _clean(val.to_info_dict())
++            if isinstance(val, enum.Enum):
++                return val.value
++            return str(val)
++
++        return {k: _clean(v) for k, v in info.items()}
++
+     def __repr__(self) -> str:
+         return f"<{self.__class__.__name__} {self.name}>"
+ 
+@@ -1800,6 +1849,27 @@ class Group(Command):
+         info_dict.update(commands=commands, chain=self.chain)
+         return info_dict
+ 
++    def to_json_dict(self, ctx: Context | None = None) -> dict[str, t.Any]:
++        if ctx is None:
++            ctx = self.context_class(self, info_name=self.name)
++
++        info = super().to_json_dict(ctx)
++        commands = {}
++
++        for name in self.list_commands(ctx):
++            command = self.get_command(ctx, name)
++
++            if command is None:
++                continue
++
++            sub_ctx = ctx._make_sub_context(command)
++
++            with sub_ctx.scope(cleanup=False):
++                commands[name] = command.to_json_dict(sub_ctx)
++
++        info.update(commands=commands, chain=self.chain)
++        return info
++
+     def add_command(self, cmd: Command, name: str | None = None) -> None:
+         """Registers another :class:`Command` with this group.  If the name
+         is not provided, the name of the command is used.
+@@ -2139,6 +2209,26 @@ class _MultiCommand(Group, metaclass=_FakeSubclassCheck):
+ 
+ 
+ class CommandCollection(Group):
++    def to_json_dict(self, ctx: Context | None = None) -> dict[str, t.Any]:
++        if ctx is None:
++            ctx = self.context_class(self, info_name=self.name)
++
++        info = super().to_json_dict(ctx)
++        commands = {}
++
++        for name in self.list_commands(ctx):
++            command = self.get_command(ctx, name)
++
++            if command is None:
++                continue
++
++            sub_ctx = ctx._make_sub_context(command)
++
++            with sub_ctx.scope(cleanup=False):
++                commands[name] = command.to_json_dict(sub_ctx)
++
++        info.update(commands=commands, chain=self.chain)
++        return info
+     """A :class:`Group` that looks up subcommands on other groups. If a command
+     is not found on this group, each registered source is checked in order.
+     Parameters on a source are not added to this group, and a source's callback

@@ -1,0 +1,13 @@
+{
+ "stage": "judge",
+ "model": "gemini-3.8-flash",
+ "served_by": "gemini-3.5-flash-lite",
+ "temperature": 1.0,
+ "seed": 1234,
+ "variant": 0,
+ "usage": {
+  "prompt_tokens": 3657,
+  "output_tokens": 579
+ },
+ "response": "{\n  \"findings\": [\n    {\n      \"test\": \"test_deprecations.py collection error\",\n      \"verdict\": \"solver_error\",\n      \"reason\": \"The test collection failed because the editable install / package metadata for 'click' was missing in the test environment.\",\n      \"missing_detail\": \"\"\n    },\n    {\n      \"test\": \"test_r1_command_to_json_dict_without_context\",\n      \"verdict\": \"solver_error\",\n      \"reason\": \"The requirement explicitly states to add the public method `click.Command.to_json_dict()`, but the developer failed to implement it on `Command`.\",\n      \"missing_detail\": \"\"\n    },\n    {\n      \"test\": \"test_r1_command_to_json_dict_with_context\",\n      \"verdict\": \"solver_error\",\n      \"reason\": \"The requirement explicitly states to add `click.Command.to_json_dict(ctx)`, which the developer omitted.\",\n      \"missing_detail\": \"\"\n    },\n    {\n      \"test\": \"test_r2_group_and_command_collection_nested_commands\",\n      \"verdict\": \"solver_error\",\n      \"reason\": \"The requirement specifies that `click.Group` and `click.CommandCollection` must implement `to_json_dict()`, but the developer did not add the methods.\",\n      \"missing_detail\": \"\"\n    },\n    {\n      \"test\": \"test_r3_context_to_json_help\",\n      \"verdict\": \"solver_error\",\n      \"reason\": \"The requirement states to add `click.Context.to_json_help()`, which the developer failed to implement.\",\n      \"missing_detail\": \"\"\n    },\n    {\n      \"test\": \"test_r4_parameter_attributes_exposure\",\n      \"verdict\": \"solver_error\",\n      \"reason\": \"The requirement states that command and parameter serialization must expose specified attributes via `to_json_dict()`, which the developer did not implement.\",\n      \"missing_detail\": \"\"\n    },\n    {\n      \"test\": \"test_r5_sentinels_and_non_serializable_objects\",\n      \"verdict\": \"solver_error\",\n      \"reason\": \"The requirement mandates that `to_json_dict()` handle sentinels and non-serializable objects, but the developer only provided a helper function without wiring it up to the required methods.\",\n      \"missing_detail\": \"\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,113 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..13da275 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -590,6 +592,82 @@ class DateTime(ParamType[datetime]):
+         return "DateTime"
+ 
+ 
++class DurationInfoDict(ParamTypeInfoDict):
++    as_timedelta: bool
++
++
++_duration_re = re.compile(
++    r"^\s*(?:(?:\d+(?:\.\d*)?|\.\d+)\s*[smhdw]\s*)+$", re.IGNORECASE
++)
++_duration_item_re = re.compile(r"(\d+(?:\.\d*)?|\.\d+)\s*([smhdw])", re.IGNORECASE)
++_duration_units = {
++    "s": 1.0,
++    "m": 60.0,
++    "h": 3600.0,
++    "d": 86400.0,
++    "w": 604800.0,
++}
++
++
++class Duration(ParamType[t.Union[timedelta, float]]):
++    """The Duration parameter type converts human-readable duration strings
++    (such as ``'30s'``, ``'15m'``, ``'2h'``, ``'1d'``, or ``'1h30m'``) into
++    ``datetime.timedelta`` instances or ``float`` seconds.
++
++    :param as_timedelta: If ``True`` (default), returns a ``datetime.timedelta``
++        object. If ``False``, returns a ``float`` representing seconds.
++    """
++
++    name = "duration"
++
++    as_timedelta: bool
++
++    def __init__(self, as_timedelta: bool = True) -> None:
++        self.as_timedelta = as_timedelta
++
++    def to_info_dict(self) -> DurationInfoDict:
++        return {
++            "as_timedelta": self.as_timedelta,
++            **super().to_info_dict(),
++        }
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta | float | None:
++        if value is None:
++            return None
++
++        if isinstance(value, timedelta):
++            if self.as_timedelta:
++                return value
++            return value.total_seconds()
++
++        if isinstance(value, (int, float)) and not isinstance(value, bool):
++            if self.as_timedelta:
++                return timedelta(seconds=value)
++            return float(value)
++
++        if isinstance(value, str):
++            if _duration_re.fullmatch(value):
++                total_seconds = 0.0
++                for match in _duration_item_re.finditer(value):
++                    num = float(match.group(1))
++                    unit = match.group(2).lower()
++                    total_seconds += num * _duration_units[unit]
++                if self.as_timedelta:
++                    return timedelta(seconds=total_seconds)
++                return total_seconds
++
++        self.fail(
++            _("{value!r} is not a valid duration.").format(value=value),
++            param,
++            ctx,
++        )
++
++    def __repr__(self) -> str:
++        return "Duration"
++
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):

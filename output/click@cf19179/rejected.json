@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "option-deprecation-support",
+    "stage": "novelty",
+    "reason": "feature already exists upstream: [{\"term\": \"deprecated\", \"base_hits\": [\"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/__init__.py:83:            \\\"'BaseCommand' is deprecated and will be removed in Click 9.0. Use\\\"\", \"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/__init__.py:94:            \\\"'MultiCommand' is deprecated a"
+  },
+  {
+    "slug": "group-command-aliases",
+    "stage": "novelty",
+    "reason": "feature already exists upstream: [{\"term\": \"aliases\", \"base_hits\": [], \"history_hits\": []}, {\"term\": \"resolve_command\", \"base_hits\": [\"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:2048:                cmd_name, cmd, args = self.resolve_command(ctx, args)\", \"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:20"
+  },
+  {
+    "slug": "prompt-choice-interactive",
+    "stage": "build",
+    "reason": "could not produce an applicable reference solution"
+  },
+  {
+    "slug": "custom-envvar-separator",
+    "stage": "build",
+    "reason": "could not produce an applicable reference solution"
+  }
+]

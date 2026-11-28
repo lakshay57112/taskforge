@@ -1,0 +1,33 @@
+schema_version = "1.4"
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_ref = "8.5.1"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest==9.2.0"
+task_type = "feature"
+title = "Built-In Structured JSON Help and Info Serialization for Commands and Parameters"
+area = "core.Command"
+variation_axis = "output"
+requirements = 6
+fail_to_pass = 7
+generator = "taskforge 0.1.0"
+model = "gemini-3.8-flash"
+difficulty = "hard"
+cheat_catch_rate = "2/2"
+mutation_score = 0.667
+blind_solve_rate = "0/2 (then 0/1 after clarification)"
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

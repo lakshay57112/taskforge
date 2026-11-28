@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/home/runner/work/taskforge/taskforge/output/click@cf19179/tasks/click-duration-param-type"
+    },
+    "trial_name": "click-duration-param-type__PdVpM6t",
+    "trials_dir": "/home/runner/work/taskforge/taskforge/output/click@cf19179/harbor-jobs/click-duration-param-type/nop/2026-11-28__14-45-23",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "368875ba-abc6-4ca2-9fda-01b807913d90"
+}

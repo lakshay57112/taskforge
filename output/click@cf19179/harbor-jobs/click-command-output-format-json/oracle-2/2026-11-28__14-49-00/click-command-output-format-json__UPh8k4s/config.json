@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/home/runner/work/taskforge/taskforge/output/click@cf19179/tasks/click-command-output-format-json"
+    },
+    "trial_name": "click-command-output-format-json__UPh8k4s",
+    "trials_dir": "/home/runner/work/taskforge/taskforge/output/click@cf19179/harbor-jobs/click-command-output-format-json/oracle-2/2026-11-28__14-49-00",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "cd160e25-173e-4ef1-8772-88d948405550"
+}

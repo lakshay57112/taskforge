@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/home/runner/work/taskforge/taskforge/output/click@cf19179/tasks/click-command-output-format-json"
+    },
+    "trial_name": "click-command-output-format-json__w6NRbG3",
+    "trials_dir": "/home/runner/work/taskforge/taskforge/output/click@cf19179/harbor-jobs/click-command-output-format-json/nop/2026-11-28__14-47-46",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a48c1985-6df8-4573-9843-cbacd94c4252"
+}

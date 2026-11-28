@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-11-28__14-48-35",
+    "jobs_dir": "/home/runner/work/taskforge/taskforge/output/click@cf19179/harbor-jobs/click-command-output-format-json/oracle-1",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/home/runner/work/taskforge/taskforge/output/click@cf19179/tasks/click-command-output-format-json"
+        }
+    ]
+}

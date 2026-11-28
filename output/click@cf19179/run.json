@@ -1,0 +1,35 @@
+{
+  "generator": "taskforge 0.1.0",
+  "repo": "pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "base_ref": "8.5.1",
+  "model": "gemini-3.8-flash",
+  "llm_mode": "live",
+  "seed": 1234,
+  "usage": {
+    "api_calls": 35,
+    "cache_hits": 0,
+    "prompt_tokens": 791299,
+    "output_tokens": 62211,
+    "api_seconds": 663.4,
+    "requests_by_stage": {
+      "blind": 6,
+      "breaker": 2,
+      "clarify": 2,
+      "fix": 4,
+      "judge": 4,
+      "propose": 2,
+      "solution": 9,
+      "spec": 4,
+      "tests": 2
+    },
+    "calls_by_model": {
+      "gemini-3.5-flash": 2,
+      "gemini-3.5-flash-lite": 29,
+      "gemini-3.6-flash": 4
+    }
+  },
+  "seconds": 1546.8,
+  "requested_tasks": 2,
+  "p2p_count": 2406
+}
